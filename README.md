@@ -1,0 +1,2 @@
+# plataformas
+plataformas de streamings
