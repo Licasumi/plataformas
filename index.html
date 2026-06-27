@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Plataformas Premium | Tus servicios de streaming en un solo lugar</title>
+    
+    <!-- SEO & Meta Tags -->
+    <meta name="description" content="Disfruta del mejor Streaming Premium desde cualquier dispositivo. Entrega rápida, pago seguro y atención personalizada.">
+    <meta property="og:title" content="Plataformas Premium | Streaming al mejor precio">
+    <meta property="og:description" content="Activa tus cuentas de Netflix, Disney+, Max, IPTV y más. Activación inmediata.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: rgba(255, 255, 255, 0.05);
+            --surface-border: rgba(255, 255, 255, 0.1);
+            --primary-accent: #10b981; /* Verde WhatsApp */
+            --primary-hover: #059669;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Contenedor Mobile First */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* Glassmorphism General */
+        .glass {
+            background: var(--surface-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius);
+        }
+
+        /* Header & Selectores */
+        header {
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+        
+        .country-selector select {
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: 1px solid var(--surface-border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        /* Secciones */
+        section { padding: 40px 20px; }
+        .text-center { text-align: center; }
+        
+        h1 { font-size: 28px; line-height: 1.2; margin-bottom: 15px; background: linear-gradient(to right, #fff, #a3a3a3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 22px; margin-bottom: 25px; text-align: center; }
+        p.subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 25px; }
+
+        /* Botones */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            margin-bottom: 15px;
+        }
+        .btn-primary { background: var(--primary-accent); color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
+        .btn-primary:active { transform: scale(0.98); background: var(--primary-hover); }
+        .btn-secondary { background: transparent; border: 1px solid var(--surface-border); color: white; }
+        .btn-secondary:active { background: var(--surface-color); }
+
+        /* Botones */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            margin-bottom: 15px;
+        }
+        .btn-primary { background: var(--primary-accent); color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
+        .btn-primary:active { transform: scale(0.98); background: var(--primary-hover); }
+        .btn-secondary { background: transparent; border: 1px solid var(--surface-border); color: white; }
+        .btn-secondary:active { background: var(--surface-color); }
+
+        /* AQUI VA EL CÓDIGO NUEVO PARA TU IMAGEN VERTICAL */
+        .carousel-slide img {
+            max-height: 75vh; 
+            width: auto;      
+            max-width: 100%;  
+            margin: 0 auto;   
+            display: block;   
+            border-radius: 10px;
+        }
+        /* FIN DEL CÓDIGO NUEVO */
+
+        /* Beneficios */
+        .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .benefit-card { padding: 15px; text-align: center; font-size: 12px; }
+        .benefit-icon { font-size: 24px; margin-bottom: 8px; }
+	/* Beneficios */
+        .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .benefit-card { padding: 15px; text-align: center; font-size: 12px; }
+        .benefit-icon { font-size: 24px; margin-bottom: 8px; }
+
+        /* Buscador y Filtros */
+        .search-bar { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--surface-border); background: var(--surface-color); color: white; margin-bottom: 15px; outline: none; }
+        .filters { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 10px; scrollbar-width: none; }
+        .filters::-webkit-scrollbar { display: none; }
+        .filter-btn { white-space: nowrap; padding: 8px 16px; border-radius: 20px; background: var(--surface-color); border: 1px solid var(--surface-border); color: var(--text-muted); font-size: 12px; cursor: pointer; transition: var(--transition); }
+        .filter-btn.active { background: white; color: black; }
+
+        /* Catálogo */
+        .catalog-grid { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .product-card { display: flex; align-items: center; padding: 15px; gap: 15px; transition: var(--transition); animation: fadeIn 0.5s ease; }
+        
+        /* Contenedor de Imagen de Producto - Listo para insertar tus archivos */
+        .product-img-container { width: 60px; height: 60px; border-radius: 50%; background: #1a1a1a; display: flex; justify-content: center; align-items: center; overflow: hidden; border: 1px solid var(--surface-border); flex-shrink: 0; }
+        .product-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .product-info { flex-grow: 1; }
+        .product-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .product-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+        .product-price { font-size: 14px; font-weight: 700; color: var(--primary-accent); }
+        .product-price-local { font-size: 10px; color: var(--text-muted); text-decoration: line-through; display: block; }
+        .btn-buy-small { background: white; color: black; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; }
+
+        /* Formulario */
+        .form-group { margin-bottom: 15px; }
+        .form-control { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--surface-border); background: rgba(0,0,0,0.3); color: white; outline: none; font-size: 14px; }
+        
+        /* Métodos de Pago & Testimonios */
+        .payment-card, .testimonial-card { padding: 20px; margin-bottom: 15px; }
+        .stars { color: #fbbf24; font-size: 14px; margin-bottom: 10px; }
+        .testimonial-tag { font-size: 10px; color: var(--primary-accent); border: 1px solid var(--primary-accent); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 5px; }
+
+        /* Acordeón FAQ */
+        .faq-item { border-bottom: 1px solid var(--surface-border); padding: 15px 0; }
+        .faq-question { font-weight: 600; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; }
+        .faq-answer { font-size: 13px; color: var(--text-muted); margin-top: 10px; display: none; }
+
+        /* Floating WhatsApp & Animaciones */
+        .fab-wa { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1000; text-decoration: none; font-size: 30px; animation: pulse 2s infinite; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--surface-border); font-size: 12px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Header & Currency Selector -->
+    <header class="glass">
+        <div style="font-weight: 700; font-size: 18px;">💎Ver precios en tu moneda<span style="color:var(--primary-accent)">PLAY</span></div>
+        <div class="country-selector">
+            <select id="countrySelect" onchange="updateCurrency()">
+                <option value="CO">🇨🇴 Colombia (COP)</option>
+                <option value="US">🇺🇸 EE.UU (USD)</option>
+                <option value="ES">🇪🇸 España (USD)</option>
+                <option value="MX">🇲🇽 México (USD)</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="text-center">
+        <h1>🎬 Todas tus plataformas favoritas en un solo lugar</h1>
+        <p class="subtitle">Disfruta Streaming Premium desde cualquier dispositivo. Entrega rápida • Activación inmediata • Atención personalizada.</p>
+        
+        <!-- Placeholder para las imágenes oficiales del cliente -->
+        <div class="glass" style="padding: 20px; margin-bottom: 25px;">
+            <div class="glass" style="padding: 10px; margin-bottom: 25px;">
+    		 <div class="carousel-container">
+            <!-- Foto 1 -->
+            <div class="carousel-slide">
+                 <img src="img/plataforma2.png" alt="Promoción 1">
+           </div>	
+    	 </div>
+       </div>
+
+        <a href="#catalog" class="btn btn-primary">🟢 Comprar Ahora</a>
+        <a href="https://wa.me/573174942761" class="btn btn-secondary">💬 Hablar por WhatsApp</a>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="benefits">
+        <h2>¿Por qué elegirnos?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card glass"><div class="benefit-icon">⚡</div>Activación rápida</div>
+            <div class="benefit-card glass"><div class="benefit-icon">🔒</div>Pago seguro</div>
+            <div class="benefit-card glass"><div class="benefit-icon">🎧</div>Soporte personalizado</div>
+            <div class="benefit-card glass"><div class="benefit-icon">✅</div>Cuentas verificadas</div>
+            <div class="benefit-card glass"><div class="benefit-icon">📺</div>Calidad 4K / HD</div>
+            <div class="benefit-card glass"><div class="benefit-icon">📱</div>Multipantalla</div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section id="catalog">
+        <h2>Catálogo de Servicios</h2>
+        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Buscar plataformas..." onkeyup="filterProducts()">
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="setFilter('Todos', this)">Todos</button>
+            <button class="filter-btn" onclick="setFilter('Streaming', this)">Streaming</button>
+            <button class="filter-btn" onclick="setFilter('IPTV', this)">IPTV</button>
+            <button class="filter-btn" onclick="setFilter('Paneles', this)">Paneles</button>
+            <button class="filter-btn" onclick="setFilter('IA', this)">IA</button>
+            <button class="filter-btn" onclick="setFilter('Herramientas', this)">Herramientas</button>
+        </div>
+
+        <div class="catalog-grid" id="productGrid">
+            <!-- Los productos se inyectan mediante JavaScript -->
+        </div>
+    </section>
+
+    <!-- Formulario de Compra Elegante -->
+    <section id="checkout">
+        <h2>Finalizar Pedido</h2>
+        <div class="glass" style="padding: 25px;">
+            <form id="orderForm">
+                <div class="form-group"><input type="text" id="f_name" class="form-control" placeholder="Nombre" required></div>
+                <div class="form-group"><input type="text" id="f_lastname" class="form-control" placeholder="Apellido" required></div>
+                <div class="form-group"><input type="email" id="f_email" class="form-control" placeholder="Correo electrónico" required></div>
+                <div class="form-group"><input type="tel" id="f_wa" class="form-control" placeholder="Número de WhatsApp" required></div>
+                
+                <div class="form-group">
+                    <select id="f_country" class="form-control" required>
+                        <option value="">Selecciona tu país</option>
+                        <option value="Colombia">Colombia</option>
+                        <option value="Estados Unidos">Estados Unidos</option>
+                        <option value="España">España</option>
+                        <option value="México">México</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group"><input type="text" id="f_city" class="form-control" placeholder="Ciudad" required></div>
+                
+                <div class="form-group">
+                    <select id="f_product" class="form-control" required onchange="updateFormPrice()">
+                        <option value="">Selecciona un producto...</option>
+                        <!-- Opciones generadas por JS -->
+                    </select>
+                </div>
+                
+                <div class="form-group"><input type="text" id="f_price" class="form-control" placeholder="Precio Final" readonly></div>
+                
+                <div class="form-group">
+                    <select id="f_payment" class="form-control" required>
+                        <option value="">Método de Pago</option>
+                        <option value="Llave Bre-B (Solo Colombia)">Llave Bre-B (Solo Colombia)</option>
+                        <option value="PayPal (Internacional)">PayPal (Internacional)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group"><textarea id="f_notes" class="form-control" placeholder="Observaciones adicionales (Opcional)" rows="2"></textarea></div>
+                
+                <button type="submit" class="btn btn-primary">🟢 Enviar Pedido por WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Métodos de Pago -->
+    <section id="payment-methods">
+        <h2>Métodos de Pago</h2>
+        <div class="payment-card glass">
+            <h3 style="font-size: 16px; margin-bottom: 5px;">🇨🇴 Colombia</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Pago por <strong>Llave Bre-B</strong></p>
+            <p style="font-size: 18px; font-weight: bold; margin-top: 5px;">3102630295</p>
+        </div>
+        <div class="payment-card glass">
+            <h3 style="font-size: 16px; margin-bottom: 5px;">🌎 Internacional</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Pago mediante <strong>PayPal</strong></p>
+            <p style="font-size: 18px; font-weight: bold; margin-top: 5px;">@liamdraxler87</p>
+        </div>
+    </section>
+
+    <!-- Testimonios Ficticios (Ejemplo) -->
+    <section id="testimonials">
+        <h2>Experiencias</h2>
+        <div class="testimonial-card glass">
+            <div class="testimonial-tag">Ejemplo de diseño</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p style="font-size: 13px; font-style: italic;">"Excelente servicio, la cuenta de Netflix me llegó en menos de 5 minutos. Muy recomendados."</p>
+            <p style="font-size: 11px; margin-top: 10px; font-weight: bold;">- Carlos M. (Colombia)</p>
+        </div>
+        <div class="testimonial-card glass">
+            <div class="testimonial-tag">Ejemplo de diseño</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p style="font-size: 13px; font-style: italic;">"Compré el panel de Telelatino y el soporte es increíble. Todo funciona perfecto en mi Smart TV."</p>
+            <p style="font-size: 11px; margin-top: 10px; font-weight: bold;">- Laura G. (México)</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <h2>Preguntas Frecuentes</h2>
+        <div class="glass" style="padding: 0 20px;">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">¿Cuándo recibo mi cuenta? <span>+</span></div>
+                <div class="faq-answer">La entrega es inmediata tras confirmar tu pago. El tiempo promedio es de 5 a 15 minutos.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">¿Cómo realizo el pago? <span>+</span></div>
+                <div class="faq-answer">Aceptamos transferencia por Llave Bre-B en Colombia y PayPal para el resto del mundo.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">¿Tiene garantía? <span>+</span></div>
+                <div class="faq-answer">Sí, todas nuestras cuentas tienen garantía por el tiempo contratado.</div>
+            </div>
+            <div class="faq-item" style="border-bottom: none;">
+                <div class="faq-question" onclick="toggleFaq(this)">¿Funciona en Smart TV? <span>+</span></div>
+                <div class="faq-answer">Totalmente, nuestras cuentas son compatibles con Smart TV, celulares, tablets y PC.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#catalog" class="btn btn-primary" style="max-width: 300px; margin: 0 auto 20px auto;">Ver Catálogo Completo</a>
+        <p>Atención personalizada • Pago seguro • Entrega rápida</p>
+        <p style="margin: 15px 0;">📱 WhatsApp: 3174942761</p>
+        <p>&copy; 2026 Plataformas Premium. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- FAB WhatsApp & Volver arriba -->
+    <a href="https://wa.me/573174942761" class="fab-wa" target="_blank">💬</a>
+
+</div>
+
+<script>
+    // --- LÓGICA DE PRODUCTOS ---
+    const products = [
+        // Streaming
+        { name: "StellaTV", category: "Streaming", priceCOP: 21000, imagen: "img/stellatv.png" },
+        { name: "Jellyfin Completo", category: "Streaming", priceCOP: 21500, imagen: "img/Jellyfin completo.png" },
+        { name: "Jellyfin Perfil", category: "Streaming", priceCOP: 12000, imagen: "img/Jellyfin perfil.png"  },
+        { name: "Plex Completo Licencia", category: "Streaming", priceCOP: 25000, imagen: "img/Plex completa con licencia.png" },
+        { name: "Plex 7 meses", category: "Streaming", priceCOP: 170000, imagen: "img/Plex 7 meses.png" },
+        { name: "Netflix Perfil Extra México", category: "Streaming", priceCOP: 18000, imagen: "img/Netflix perfil extra Mexico.jpeg" },
+        { name: "Netflix 1 Perfil", category: "Streaming", priceCOP: 16000, imagen: "img/Netflix 1 Perfil.png" },
+        { name: "Netflix Completo México", category: "Streaming", priceCOP: 49000, imagen: "img/Netflix Mexico.png" },
+        { name: "Amazon Prime Completa", category: "Streaming", priceCOP: 15500, imagen: "img/amazon prime completo.png" },
+        { name: "Amazon Prime 1 Perfil", category: "Streaming", priceCOP: 10000, imagen: "img/Amazon Prime 1 Perfil.png" },
+        { name: "Disney+ Estándar Completa", category: "Streaming", priceCOP: 22000, imagen: "img/Disney+ Estándar Completa.png" },
+        { name: "Disney+ Estándar 1 Perfil", category: "Streaming", priceCOP: 10000, imagen: "img/Disney+ Estándar 1 Perfil.png" },
+        { name: "Max Completa Estandar", category: "Streaming", priceCOP: 16000, imagen: "img/Max Completa Estandar.png" },
+        { name: "Max Platino Completa", category: "Streaming", priceCOP: 21000, imagen: "img/Max Platino Completa.png" },
+        { name: "Max 1 perfil", category: "Streaming", priceCOP: 10000, imagen: "img/Max 1 perfil.png" },
+        { name: "Universal+ 1 Perfil", category: "Streaming", priceCOP: 8000, imagen: "img/Universal+ 1 Perfil.png" },
+        { name: "YouTube Premium 1 mes", category: "Streaming", priceCOP: 15000, imagen: "img/YouTube Premium 1 mes.png" },
+	{ name: "Spotify 1 mes", category: "Streaming", priceCOP: 15000, imagen: "img/Spotify 1 mes.png" },
+        { name: "Deezer 1 mes", category: "Streaming", priceCOP: 15000, imagen: "img/Deezer 1 mes.png" },
+        { name: "Paramount+ Completa", category: "Streaming", priceCOP: 30000, imagen: "img/Paramount+ Completa.png" },
+        { name: "Paramount+ 1 Perfil", category: "Streaming", priceCOP: 15000, imagen: "img/Paramount+ 1 Perfil.png" },
+        { name: "Apple TV+", category: "Streaming", priceCOP: 20000, imagen: "img/Apple TV+.png" },
+        { name: "ViX+ Completo", category: "Streaming", priceCOP: 14000, imagen: "img/ViX+ Completo.png" },
+        { name: "ViX+ Perfil", category: "Streaming", priceCOP: 8000, imagen: "img/ViX+ Perfil.png" },
+        { name: "Telelatino Completo", category: "Streaming", priceCOP: 19000, imagen: "img/Telelatino Completo.png" },
+        // IPTV
+        { name: "Flujo TV 1 mes", category: "IPTV", priceCOP: 21000, imagen: "img/Flujo TV 1 mes.png" },
+        { name: "Flujo TV 3 meses", category: "IPTV", priceCOP: 54000, imagen: "img/Flujo TV 3 meses.png" },
+        { name: "Flujo TV 6 meses", category: "IPTV", priceCOP: 115500, imagen: "img/Flujo TV 6 meses.png" },
+        { name: "Flujo TV 12 meses", category: "IPTV", priceCOP: 220000, imagen: "img/Flujo TV 12 meses.png" },
+        { name: "IPTVP3 Completo", category: "IPTV", priceCOP: 18000, imagen: "img/IPTVP3 Completo.png" },
+        { name: "Panel Iptv", category: "IPTV", priceCOP: 110000, imagen: "img/Panel Iptv.png" },
+        // Herramientas & Premium
+        { name: "Canva Premium", category: "Herramientas", priceCOP: 12000, imagen: "img/Canva Premium.png" },
+	{ name: "Office 365 x 1 año", category: "Herramientas", priceCOP: 12000, imagen: "img/Office 365 x 1 año.png" },
+        { name: "Canva Premium 3 meses", category: "Herramientas", priceCOP: 20000, imagen: "img/Canva Premium 3 meses.png" },
+        { name: "Canva Premium 12 meses", category: "Herramientas", priceCOP: 48000, imagen: "img/Canva Premium 12 meses.png" },
+        { name: "CapCut Premium", category: "Herramientas", priceCOP: 31000, imagen: "img/CapCut Premium.png" },
+        // IA
+        { name: "Gemini Pro", category: "IA", priceCOP: 32000, imagen: "img/Gemini Pro.png" },
+        // Paneles
+        { name: "Panel StellaTV 30 créditos", category: "Paneles", priceCOP: 420000, imagen: "img/Panel StellaTV 30cd.png" },
+        { name: "Panel Telelatino 10 créditos", category: "Paneles", priceCOP: 135000, imagen: "img/Panel Telelatino 10 créditos.png" },
+        { name: "Panel Telelatino 30 créditos", category: "Paneles", priceCOP: 395000, imagen: "img/Panel Telelatino 30 créditos.png" },
+        { name: "Panel Telelatino 50 créditos", category: "Paneles", priceCOP: 655000, imagen: "img/Panel Telelatino 50 créditos.png" },
+        { name: "Panel Iptv", category: "Paneles", priceCOP: 110000, imagen: "img/Panel Iptv.png" },
+        { name: "Flujo Tv 30 créditos", category: "Paneles", priceCOP: 420000, imagen: "img/Flujo Tv 30 créditos.png" },
+        { name: "Flujo Tv 50 créditos", category: "Paneles", priceCOP: 700000, imagen: "img/Flujo Tv 50 créditos.png" },
+        { name: "Flujo TV 100 créditos", category: "Paneles", priceCOP: 1290000, imagen: "img/Flujo TV 100 créditos.png" },
+        { name: "Flujo TV 200 créditos", category: "Paneles", priceCOP: 2550000, imagen: "img/Flujo TV 200 créditos.png" },
+        { name: "Flujo TV 300 créditos", category: "Paneles", priceCOP: 3735000, imagen: "img/Flujo TV 300 créditos.png" }
+    ];
+
+    const COP_TO_USD_RATE = 3900; // Tasa de cambio aproximada para conversiones
+    const USD_SURCHARGE = 0.80; // Recargo fijo requerido en USD
+    
+    let currentCountry = 'CO';
+    let currentFilter = 'Todos';
+
+    // Formatear moneda
+    function formatMoney(amount, currency) {
+        if (currency === 'COP') {
+            return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(amount);
+        } else {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+        }
+    }
+
+    // Calcular precio según país
+    function getPriceData(priceCOP) {
+        if (currentCountry === 'CO') {
+            return { text: formatMoney(priceCOP, 'COP'), local: null, currency: 'COP', raw: priceCOP };
+        } else {
+            const converted = priceCOP / COP_TO_USD_RATE;
+            const finalUSD = converted + USD_SURCHARGE;
+            return { 
+                text: formatMoney(finalUSD, 'USD'), 
+                local: `Local: ${formatMoney(priceCOP, 'COP')}`,
+                currency: 'USD',
+                raw: finalUSD.toFixed(2)
+            };
+        }
+    }
+
+    // Renderizar catálogo
+    function renderCatalog() {
+        const grid = document.getElementById('productGrid');
+        const select = document.getElementById('f_product');
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        
+        grid.innerHTML = '';
+        select.innerHTML = '<option value="">Selecciona un producto...</option>';
+
+        products.forEach((p, index) => {
+            // Filtros
+            if (currentFilter !== 'Todos' && p.category !== currentFilter) return;
+            if (searchTerm && !p.name.toLowerCase().includes(searchTerm)) return;
+
+            const priceData = getPriceData(p.priceCOP);
+            const localPriceHtml = priceData.local ? `<span class="product-price-local">${priceData.local}</span>` : '';
+
+            // Construir tarjeta (Con espacio preparado para las imágenes del usuario)
+            const card = document.createElement('div');
+            card.className = 'product-card glass';
+            card.innerHTML = `
+                <div class="product-img-container">
+                   <img src="${p.imagen}" alt="${p.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${p.name}</div>
+                    <div class="product-desc">Licencia Premium - Activación rápida</div>
+                    ${localPriceHtml}
+                    <div class="product-price">${priceData.text}</div>
+                </div>
+                <button class="btn-buy-small" onclick="selectProductForBuy(${index})">Comprar</button>
+            `;
+            grid.appendChild(card);
+
+            // Poblar select del formulario
+            const option = document.createElement('option');
+            option.value = index;
+            option.text = `${p.name} - ${priceData.text}`;
+            select.appendChild(option);
+        });
+    }
+
+    // Funciones de interacción
+    function updateCurrency() {
+        currentCountry = document.getElementById('countrySelect').value;
+        
+        // Auto-cambiar país en el formulario
+        const countryMap = { 'CO': 'Colombia', 'US': 'Estados Unidos', 'ES': 'España', 'MX': 'México' };
+        document.getElementById('f_country').value = countryMap[currentCountry];
+
+        renderCatalog();
+        updateFormPrice();
+    }
+
+    function setFilter(category, btnElement) {
+        currentFilter = category;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+        renderCatalog();
+    }
+
+    function filterProducts() { renderCatalog(); }
+
+    function selectProductForBuy(index) {
+        document.getElementById('f_product').value = index;
+        updateFormPrice();
+        document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateFormPrice() {
+        const productIndex = document.getElementById('f_product').value;
+        if (productIndex === "") {
+            document.getElementById('f_price').value = "";
+            return;
+        }
+        const product = products[productIndex];
+        const priceData = getPriceData(product.priceCOP);
+        document.getElementById('f_price').value = `${priceData.text} ${priceData.currency}`;
+    }
+
+    function toggleFaq(element) {
+        const answer = element.nextElementSibling;
+        const icon = element.querySelector('span');
+        if (answer.style.display === "block") {
+            answer.style.display = "none";
+            icon.innerText = "+";
+        } else {
+            answer.style.display = "block";
+            icon.innerText = "-";
+        }
+    }
+
+    // Enviar a WhatsApp
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('f_name').value;
+        const lastname = document.getElementById('f_lastname').value;
+        const country = document.getElementById('f_country').value;
+        const city = document.getElementById('f_city').value;
+        
+        const productIndex = document.getElementById('f_product').value;
+        const product = products[productIndex].name;
+        
+        const price = document.getElementById('f_price').value;
+        const payment = document.getElementById('f_payment').value;
+        
+        const message = `Hola, deseo comprar el siguiente producto.%0A%0A` +
+                        `*Nombre:* ${name} ${lastname}%0A` +
+                        `*País:* ${country}%0A` +
+                        `*Ciudad:* ${city}%0A` +
+                        `*Producto:* ${product}%0A` +
+                        `*Precio Final:* ${price}%0A` +
+                        `*Método de pago:* ${payment}%0A%0A` +
+                        `Quedo atento(a) para realizar el pago.`;
+                        
+        const waNumber = "573174942761";
+        window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+    });
+
+    // Inicializar
+    window.onload = () => {
+        document.getElementById('f_country').value = 'Colombia';
+        renderCatalog();
+    };
+
+</script>
+</body>
+</html>
